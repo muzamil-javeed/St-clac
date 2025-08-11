@@ -1,23 +1,21 @@
 import streamlit as st
 
-st.title(":red[Simple Calculator]")
-st.markdown(" :red[---------------------------------------------------------------------------------------------------------------------------------------------] ")
+st.markdown("<h1 style='text-align: center; color: #EFEFEF;'>Calculator</h1>", unsafe_allow_html=True)
 
 
 container=st.container(height=(50),border=True)
 
 def calculator():
-    
+
     if 'expression' not in st.session_state:
         st.session_state.expression = ""
     expression = st.empty()
     display = st.empty()
-    st.write(":red[---------------------------------------------------------------------------------------------------------------------------------------------]")
-    
+
     def update_display(keys):
         st.session_state.expression += str(keys)
         container.write(st.session_state.expression)
-    
+
 
     def clear_display():
         st.session_state.expression = ""
@@ -26,7 +24,7 @@ def calculator():
         st.session_state.expression= st.session_state.expression[:-1]
         container.write(st.session_state.expression)
     col1, col2, col3,col4 = st.columns(4)
-    
+
     with col1:
         if st.button("7"):
             update_display(7)
@@ -36,9 +34,9 @@ def calculator():
             update_display(1)
         if st.button("."):
             update_display(".")
-    
-    
-   
+
+
+
     with col2:
         if st.button("8"):
             update_display(8)
@@ -48,10 +46,10 @@ def calculator():
             update_display(2)
         if st.button("0"):
           update_display(0)
-        if st.button(":red[AC]"):
+        if st.button("AC"):
            clear_display()
-    
-    
+
+
     with col3:
         if st.button("9"):
             update_display(9)
@@ -63,23 +61,23 @@ def calculator():
             update_display("%")
         if st.button("C"):
           clear_one()
-    
-    
+
+
     with col4:
-        if st.button(":heavy_division_sign:"):
+        if st.button("÷"):
             update_display("/")
-        if st.button(":heavy_multiplication_x:"):
+        if st.button("×"):
             update_display("*")
-        if st.button(":heavy_minus_sign:"):
+        if st.button("−"):
             update_display("-")
-        if st.button(":heavy_plus_sign:"):
+        if st.button("+"):
             update_display("+")
         if st.button("√"):
-            
+
             update_display("**")
-    
+
     with col1:
-       if st.button("🟰"):
+       if st.button("="):
          try:
             result = eval(st.session_state.expression)
             container.write( result )
@@ -88,34 +86,33 @@ def calculator():
          except:
             container.write("Error: Input Values First ")
 
-    st.markdown('''<style>
-     
-         
-         .st-emotion-cache-7ym5gk.ef3psqc12
-         {
-             width:50px
-         }
-     
-     .st-emotion-cache-19rxjzo.ef3psqc12{
-         width:50px;}
-     .st-emotion-cache-ocqkz7.e1f1d6gn5{
-         font-size=24px;
-         border:solid 	#ff5e5e 1px;
-         border-radius:8%;
-         
-         padding-left:5rem;
-         padding-top:2rem;
-         padding-bottom:2rem;
-         
-         
-     }
-     .st-emotion-cache-183lzff{
-             font-size: 30px;
-
-     }
-      </style>          
-''',unsafe_allow_html=True)
+    st.markdown('''
+        <style>
+            body {
+                background-color: #1E1E1E;
+                color: #EFEFEF;
+            }
+            .stButton>button {
+                background-color: #333333;
+                color: #EFEFEF;
+                border: 1px solid #555555;
+                border-radius: 12px;
+                height: 3em;
+                width: 100%;
+            }
+            .stButton>button:hover {
+                background-color: #555555;
+                color: #EFEFEF;
+            }
+            .st-emotion-cache-ocqkz7.e1f1d6gn5 {
+                border: 1px solid #555555;
+                border-radius: 12px;
+                background-color: #333333;
+                padding: 1rem;
+                font-size: 24px;
+                text-align: right;
+            }
+        </style>
+    ''', unsafe_allow_html=True)
 
 calculator()
-
-
